@@ -1,0 +1,17 @@
+claim,paper,coauthor code,independent recomputation,verdict
+Measures significant after BH (of 55),38,38,-,confirmed by the code's own table
+Directional: favor PFL / favor PD / descriptive,23 / 4 / 11,23 / 4 / 11,-,confirmed by the code's own table
+Cycle dispersion change; Cliff delta,-45%; -0.60,-45%; -0.604,-45.1%; -0.604,reproduced
+Settled by 5 s PFL vs PD,46% vs 6%,46.5% vs 6.0%,47.5% vs 6.0%,reproduced (K detection differs slightly)
+Settled by end PFL vs PD,79% vs 35%,78.8% vs 35.0%,77.8% vs 38.0%,reproduced within 3 points
+Peak hip angular speed delta,-0.74,-0.745 (95th percentile),-0.74,reproduced
+Hip swing ratio PFL/PD,71% / 88%,0.709 / 0.885,0.709 / 0.885,reproduced
+Negative work ankle / knee,-33% / -27%,-33% / -27%,-33% / -27%,reproduced
+Ankle torque rate,-32%,-31%,-31%,reproduced (paper rounds up; -31% is exact)
+CoM height SD PFL/PD (mm),15.4 / 21.8,15.42 / 21.83,15.41 / 21.81,reproduced
+CoM lateral SD PFL/PD (mm),27.6 / 35.9,27.64 / 35.88 (detrended),27.61 / 35.85,reproduced
+Poincare SDs (right leg),as in paper,0.0428/0.0697 ... 1.16/2.21,approx. (definition of section differs slightly),confirmed by the code
+Lateral margin larger with PFL,yes,median; delta +0.21; q 0.020,median; delta +0.21,reproduced
+CoP margin larger with PD,yes,median; delta -0.19; q 0.037,median; delta -0.19,reproduced
+Time at hip torque limit PFL/PD,31% / 24%,32.7% / 26.6% (nominal asymmetric limits),30.9% / 23.6% (applied symmetric limits),definition differs: use the applied limits; direction and significance unchanged
+Time at ankle torque limit PFL/PD,-,5.2% / 8.4% (nominal),0.0% / 0.25% (applied),definition differs; still significant in favor of PFL

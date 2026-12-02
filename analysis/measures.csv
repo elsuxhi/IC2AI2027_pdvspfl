@@ -1,0 +1,56 @@
+id,code_name,group,joint,unit,window,definition,better_direction,median_PD,median_PFL,cliffs_delta,p_mannwhitney,q_BH55,significant,favors,status
+M01,reward_all,outcome,-,-,whole rollout (0-20 s or until fall); 100+100 searches,"Reward of the best gait of each search (all 100+100 searches, including the PFL gait that falls at 16 s)",higher,930.2,993.2,0.166,0.0422,0.058,False,n.s.,coauthor code; independently reproduced
+M02,speed_ms,outcome,-,m/s,0-20 s,Total distance / duration of the 20 s replay,higher,1.327,1.403,0.171,0.0378,0.0534,False,n.s.,coauthor code; independently reproduced
+M03,gaitPeriod_s,outcome,-,s,gene (constant),Gait period T (gene x13),none,1.242,1.069,-0.187,0.0224,0.0363,True,-,coauthor code
+M04,stride_length_m,gait events,-,m,simulator output,Simulator output metrics.stride (stride length),none,1.195,1.246,0.02,0.806,0.837,False,-,coauthor code
+M05,step_width_m,gait events,-,m,simulator output,Simulator output metrics.stride.stepWidth,none,0.4614,0.4944,0.179,0.0289,0.0441,True,-,coauthor code
+M06,double_support_pct,gait events,-,%,simulator output,Simulator output metrics.gait.doubleSupportFrac (x100),none,23.47,17.98,-0.175,0.0327,0.0473,True,-,coauthor code
+M07,strikes_per_cycle,gait events,-,count,reference cycles starting at t >= 5 s,TODO: copy the definition from the analysis code (pd_pfl_more.m / pd_pfl_metrics.m),lower,1.182,1.0,-0.12,0.129,0.155,False,n.s.,definition pending
+M08,heel_first_pct,gait events,-,%,landings at t >= 5 s,TODO: copy the definition from the analysis code (pd_pfl_more.m / pd_pfl_metrics.m),none,81.01,96.97,0.173,0.0303,0.045,True,-,definition pending
+M09,ic_location,gait events,-,-,landings at t >= 5 s,TODO: copy the definition from the analysis code (pd_pfl_more.m / pd_pfl_metrics.m),none,0.1445,0.04203,-0.208,0.0111,0.0211,True,-,definition pending
+M10,rom_hip,kinematics,hip,rad,t >= 5 s,"97.5th minus 2.5th percentile of the joint angle, mean of right and left",none,1.684,1.438,-0.425,2.21e-07,9.34e-07,True,-,coauthor code
+M11,rom_knee,kinematics,knee,rad,t >= 5 s,"97.5th minus 2.5th percentile of the joint angle, mean of right and left",none,1.438,1.271,-0.56,8.77e-12,9.64e-11,True,-,coauthor code
+M12,rom_ankle,kinematics,ankle,rad,t >= 5 s,"97.5th minus 2.5th percentile of the joint angle, mean of right and left",none,0.5957,0.4305,-0.34,3.48e-05,0.000128,True,-,coauthor code
+M13,peak_vel_hip,kinematics,hip,rad/s,t >= 5 s,"95th percentile of |joint angular velocity|, mean of right and left",none,7.032,5.914,-0.745,1.16e-19,6.36e-18,True,-,coauthor code; independently reproduced
+M14,peak_vel_knee,kinematics,knee,rad/s,t >= 5 s,"95th percentile of |joint angular velocity|, mean of right and left",none,11.35,9.466,-0.331,5.43e-05,0.000176,True,-,coauthor code
+M15,peak_vel_ankle,kinematics,ankle,rad/s,t >= 5 s,"95th percentile of |joint angular velocity|, mean of right and left",none,6.618,4.501,-0.555,1.32e-11,1.04e-10,True,-,coauthor code
+M16,amp_ratio_hip,tracking,hip,-,t >= 5 s,"Swing ratio: SD of the executed angle / SD of the reference, mean of right and left",closer to 1,0.8846,0.7088,-0.624,2.94e-14,8.09e-13,True,PD,coauthor code; independently reproduced
+M17,amp_ratio_knee,tracking,knee,-,t >= 5 s,"Swing ratio: SD of the executed angle / SD of the reference, mean of right and left",closer to 1,1.017,0.8527,-0.456,2.7e-08,1.24e-07,True,PD,coauthor code
+M18,lag_ms_hip,tracking,hip,ms,t >= 5 s,"Lag that maximizes the angle-reference cross-correlation, mean of right and left",lower,223.8,210.0,-0.188,0.0218,0.0363,True,PFL,coauthor code
+M19,lag_ms_knee,tracking,knee,ms,t >= 5 s,"Lag that maximizes the angle-reference cross-correlation, mean of right and left",lower,60.0,40.0,-0.223,0.00593,0.0121,True,PFL,coauthor code
+M20,rmse_lag_knee,tracking,knee,rad,t >= 5 s,"Tracking RMSE after removing that lag, mean of right and left",lower,0.2734,0.2526,-0.309,0.00017,0.000518,True,PFL,coauthor code
+M21,rmse_lag_ankle,tracking,ankle,rad,t >= 5 s,"Tracking RMSE after removing that lag, mean of right and left",lower,0.1906,0.1656,-0.197,0.0163,0.029,True,PFL,coauthor code
+M22,imp_hip,torque,hip,N m s,0-20 s,"Accumulated torque: integral of |tau| over 20 s, mean of right and left",lower,794.7,841.3,0.15,0.0679,0.0869,False,n.s.,coauthor code
+M23,imp_knee,torque,knee,N m s,0-20 s,"Accumulated torque: integral of |tau| over 20 s, mean of right and left",lower,407.0,393.2,-0.165,0.0444,0.0596,False,n.s.,coauthor code
+M24,imp_ankle,torque,ankle,N m s,0-20 s,"Accumulated torque: integral of |tau| over 20 s, mean of right and left",lower,291.5,256.9,-0.246,0.0027,0.00646,True,PFL,coauthor code
+M25,sat_hip,torque,hip,%,t >= 5 s,"Time at the torque limit: share of samples with |tau| within 2 % of the limit, mean of right and left (code uses the nominal asymmetric limits; see note)",lower,26.62,32.7,0.241,0.00331,0.00701,True,PD,coauthor code
+M26,sat_ankle,torque,ankle,%,t >= 5 s,"Time at the torque limit: share of samples with |tau| within 2 % of the limit, mean of right and left (code uses the nominal asymmetric limits; see note)",lower,8.403,5.158,-0.196,0.0169,0.029,True,PFL,coauthor code
+M27,tau_rate_rms_hip,torque,hip,N m/s,t >= 5 s,"RMS of dtau/dt (sample difference / median dt), mean of right and left",lower,595.8,596.4,0.021,0.799,0.837,False,n.s.,coauthor code
+M28,tau_rate_rms_knee,torque,knee,N m/s,t >= 5 s,"RMS of dtau/dt (sample difference / median dt), mean of right and left",lower,651.8,640.3,-0.004,0.962,0.962,False,n.s.,coauthor code
+M29,tau_rate_rms_ankle,torque,ankle,N m/s,t >= 5 s,"RMS of dtau/dt (sample difference / median dt), mean of right and left",lower,396.0,271.5,-0.544,3.28e-11,2.26e-10,True,PFL,coauthor code; independently reproduced
+M30,CoT,energy,-,-,0-20 s,Cost of transport W+/(m g d),lower,0.575,0.5609,-0.094,0.253,0.284,False,n.s.,coauthor code; independently reproduced
+M31,work_pos_J,energy,-,J,0-20 s,"Positive joint work, sum of the six joints",lower,6262.0,6270.0,0.015,0.856,0.872,False,n.s.,coauthor code
+M32,work_neg_J,energy,-,J,0-20 s,"Negative joint work (absolute), sum of the six joints",lower,2145.0,1635.0,-0.505,7.83e-10,4.3e-09,True,PFL,coauthor code; independently reproduced
+M33,wpos_knee,energy,knee,J,0-20 s,"Positive joint work, sum of right and left",lower,1304.0,1610.0,0.086,0.294,0.323,False,n.s.,coauthor code
+M34,wneg_knee,energy,knee,J,0-20 s,"Negative joint work (absolute), sum of right and left",lower,1144.0,833.0,-0.463,1.71e-08,8.56e-08,True,PFL,coauthor code; independently reproduced
+M35,wpos_ankle,energy,ankle,J,0-20 s,"Positive joint work, sum of right and left",lower,444.7,351.5,-0.076,0.353,0.38,False,n.s.,coauthor code
+M36,wneg_ankle,energy,ankle,J,0-20 s,"Negative joint work (absolute), sum of right and left",lower,403.5,271.1,-0.533,8.27e-11,5.06e-10,True,PFL,coauthor code; independently reproduced
+M37,recovery_pct,energy,-,%,t >= 5 s,TODO: copy the definition from the analysis code (pd_pfl_more.m / pd_pfl_metrics.m),higher,37.62,32.81,-0.163,0.0471,0.0617,False,n.s.,definition pending
+M38,com_wext_per_m,energy,-,J/m,t >= 5 s,TODO: copy the definition from the analysis code (pd_pfl_more.m / pd_pfl_metrics.m),lower,32.04,28.61,-0.241,0.00328,0.00701,True,PFL,definition pending
+M39,d1,regularity,-,rad,reference cycles starting at t >= 5 s,"Cycle-to-cycle dispersion: six joint-angle curves per reference cycle (upward crossings of the right-hip reference through its median), resampled at 101 phase points; SD across cycles at each phase point and joint, RMS over joints, mean over phase; cycles starting at t >= 5 s; no normalization",lower,0.05248,0.02878,-0.604,1.81e-13,2.49e-12,True,PFL,coauthor code; independently reproduced
+M40,settle_c,regularity,-,s (25 = never),whole trial (from the first reference cycle),"Time to settle: start of the cycle after the last cycle whose RMS difference from the cycle K positions ahead is >= 0.05 rad (K <= 4 = detected period, else 1); whole trial; 25 s = never settles",lower,25.0,6.172,-0.594,4.57e-14,8.38e-13,True,PFL,coauthor code; independently reproduced
+M41,speed_cv_pct,variability,-,%,t >= 5 s,TODO: copy the definition from the analysis code (pd_pfl_more.m / pd_pfl_metrics.m),lower,8.199,5.877,-0.304,0.000212,0.000584,True,PFL,definition pending
+M42,stride_speed_cv_pct,variability,-,%,"strides between right heel strikes, t >= 5 s","CV (100 SD/mean) of CoM forward speed per stride between consecutive right heel strikes (metrics.gait.rightStrike), t >= 5 s, at least 4 strikes",lower,3.665,1.82,-0.412,5.08e-07,1.99e-06,True,PFL,coauthor code
+M43,step_width_sd_mm,variability,-,mm,from the 5th step on,SD of step width from the 5th step on,lower,104.1,71.29,-0.203,0.0132,0.0242,True,PFL,coauthor code
+M44,stance_time_cv_pct,variability,-,%,all stance phases (no trimming),CV of stance time over all stance phases of the trial (no trimming),lower,45.72,31.19,-0.111,0.177,0.203,False,n.s.,coauthor code
+M45,com_z_sd_mm,variability,-,mm,t >= 5 s,SD of CoM height,lower,21.83,15.42,-0.556,1.26e-11,1.04e-10,True,PFL,coauthor code; independently reproduced
+M46,com_lat_sd_mm,variability,-,mm,"t >= 5 s, detrended",SD of lateral CoM position after removing its linear trend,lower,35.88,27.64,-0.296,0.000318,0.000832,True,PFL,coauthor code; independently reproduced
+M47,torso_pitch_rate_rms,variability,-,rad/s,t >= 5 s,TODO: copy the definition from the analysis code (pd_pfl_more.m / pd_pfl_metrics.m),lower,0.1057,0.08707,-0.289,0.000425,0.00106,True,PFL,definition pending
+M48,torso_roll_rate_rms,variability,-,rad/s,t >= 5 s,TODO: copy the definition from the analysis code (pd_pfl_more.m / pd_pfl_metrics.m),lower,0.203,0.192,-0.306,0.000193,0.000558,True,PFL,definition pending
+M49,torso_yaw_rate_rms,variability,-,rad/s,t >= 5 s,TODO: copy the definition from the analysis code (pd_pfl_more.m / pd_pfl_metrics.m),lower,0.07324,0.08338,0.128,0.119,0.145,False,n.s.,definition pending
+M50,MoS_fwd_m,stability,-,m,t >= 5 s (median),Median of the forward margin of stability,none,0.04367,0.007713,-0.118,0.152,0.178,False,-,coauthor code
+M51,MoS_lat_m,stability,-,m,t >= 5 s (median),"Median of the lateral margin of stability (metrics.stability.MoS.lateral), finite samples",higher,-0.1304,-0.1239,0.211,0.0102,0.02,True,PFL,coauthor code; independently reproduced
+M52,MoS_lat_p05,stability,-,m,t >= 5 s (5th percentile),5th percentile of the lateral margin of stability,higher,-0.3229,-0.3179,0.244,0.00293,0.00671,True,PFL,coauthor code
+M53,cop_margin_mm,stability,-,mm,t >= 5 s (median),"Median CoP distance to the border of the support polygon (metrics.stability.polygon.copMargin), finite samples",higher,28.16,25.74,-0.187,0.0236,0.0371,True,PD,coauthor code
+M54,orbital_residual_fwd,stability,-,-,strides starting at t >= 5 s,TODO: copy the definition from the analysis code (pd_pfl_more.m / pd_pfl_metrics.m),lower,0.3788,0.2439,-0.336,4.26e-05,0.000147,True,PFL,definition pending
+M55,lateral_drift_m,stability,-,m,t = 5 s to end,TODO: copy the definition from the analysis code (pd_pfl_more.m / pd_pfl_metrics.m),lower,0.05266,0.04428,-0.146,0.0753,0.0941,False,n.s.,definition pending
