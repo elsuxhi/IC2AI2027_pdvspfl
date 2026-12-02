@@ -2,15 +2,17 @@
 
 Companion repository of the paper
 
-> O. Polo-Montoya, E. G. López-Carrillo, A. Sánchez-Carmona, D. A. Mercado-Ravell,
-> "Partial Feedback Linearization versus PD Control in Genetic-Algorithm Gait Optimization:
-> A Torque-Limited Humanoid Case Study," *IC2AI 2027* (submitted).
+> O. Polo, E. López, D. A. Mercado-Ravell, A. Sánchez,
+> "An Analysis and Comparison of Control Performance in Humanoid Biped Locomotion,"
+> *IC2AI 2027* (submitted). Corresponding author: arturo.sanchez@cinvestav.mx
+
+Repository: https://github.com/elsuxhi/IC2AI2027_pdvspfl
 
 It contains everything needed to (1) re-run any of the 200 GA searches analyzed in the paper,
 (2) replay the best gait of each search, and (3) recompute every number and figure from the
 stored results.
 
-> **Items marked `TODO` must be completed by the authors before the repository is made public.**
+> Items marked `TODO` are still being completed by the authors.
 
 ---
 
@@ -23,7 +25,7 @@ stored results.
 ├── model/                    # Simscape Multibody model (.slx) and CAD geometry          TODO: copy
 ├── scripts/                  # simulation + GA pipeline (sim_*.m)                         TODO: copy
 ├── cluster/                  # SLURM wrappers that pass explicit seeds                    TODO: copy
-├── analysis/                 # statistics and figure scripts (pd_pfl_paper_figs.m, ...)   TODO: copy
+├── analysis/                 # measures.csv, claims_check.csv; analysis code pd_pfl_*.m       TODO: copy
 └── data/                     # one folder per search: results.mat, final .mat, SLURM log  TODO: upload (Zenodo)
 ```
 
@@ -232,17 +234,24 @@ J(x) = Σ_t [ w₁ v_y + w₂ Δt − w₃ p − w₄ Δz² − w₅ Δx² ], w 
 | Poincaré statistics | joint state at the first right heel strike of each reference cycle, t ≥ 5 s; per-gait SD of angle and velocity; one-SD ellipse |
 | Tracking delay | lag maximizing the angle–reference cross-correlation; delay-removed RMSE after that shift |
 | Swing ratio | SD of executed angle / SD of reference |
-| Time at torque limit | share of samples with \|τ\| ≥ 0.98 × saturation value (t ≥ 5 s) |
+| Time at torque limit | share of samples with \|τ\| ≥ 0.98 × the saturation actually applied (±70 / ±50 / ±50 N·m), t ≥ 5 s, mean of right and left |
 | Top decile | reward > 90th percentile of the 200 searches (= 1208) |
 | Expected best of k | exact expectation of the maximum of k searches drawn without replacement from the 100 of a controller |
-| Cycle-to-cycle dispersion, settling | **TODO:** normalization and threshold ε |
-| Lateral / CoP margins | Hof's extrapolated CoM x + ẋ/ω₀ with ω₀ = √(g/L_eff), L_eff = median CoP→CoM distance over stance samples; support polygon = convex hull of active contacts. **TODO:** minimum or mean over stance |
-| Torque rate | **TODO:** definition |
-| Full list of the 55 measures | **TODO:** add `analysis/measures.csv` |
+| Cycle-to-cycle dispersion | reference cycles between upward crossings of the right-hip reference through its median (crossings closer than 0.4 × median period discarded); six joint-angle curves per cycle resampled at 101 phase points; SD across cycles starting at t ≥ 5 s at each phase point and joint, RMS over joints, mean over phase (rad, no normalization) |
+| Settling onto a cycle | whole trial; difference(i) = RMS over phase and joints of C(i+K) − C(i), K = smallest K ≤ 4 with d_K < 0.1 rad (else 1); settled at the start of the cycle after the last difference ≥ ε = 0.05 rad; never settled = 25 s in the 55-measure table |
+| Lateral / CoP margins | Hof's extrapolated CoM x + ẋ/ω₀ with ω₀ = √(g/L_eff), L_eff = median CoP→CoM distance over stance samples; support polygon = convex hull of active contacts. Both margins: **median** over the finite samples with t ≥ 5 s |
+| Torque rate | RMS of dτ_j/dt (sample difference / median dt), t ≥ 5 s, mean of right and left |
+| Peak joint speed / range of motion | 95th percentile of \|θ̇_j\|; 97.5th − 2.5th percentile of θ_j (t ≥ 5 s), mean of right and left |
+| CoM lateral SD | SD of the lateral CoM position after removing its linear trend (t ≥ 5 s) |
+| Full list of the 55 measures | `analysis/measures.csv`: code name, group, joint, unit, window, definition, better direction, medians, Cliff's δ, Mann–Whitney p, BH q over the 55, significance and favored controller, as output by the analysis code (38 significant: 23 favor PFL, 4 favor PD, 11 descriptive). Rows with `status = definition pending` still need their definition copied from the analysis code. Claim-by-claim check against an independent recomputation: `analysis/claims_check.csv`. **Note:** the analysis code computes the time at the torque limit with the nominal asymmetric limits; with the limits actually applied (symmetric, §5) the hip values are 30.9 % (PFL) vs 23.6 % (PD), as reported in the paper; both versions are significant in the same direction. |
 
-Statistics: Mann–Whitney U, Cliff's δ with 95 % bootstrap intervals (**TODO:** number of
-resamples and seed), Holm correction for the reward and the five primary measures,
-Benjamini–Hochberg within figures and over the 55 measures, Fisher's exact test for proportions.
+Statistics: Mann–Whitney U; Cliff's δ = mean of sign(PFL_i − PD_j) with 95 % percentile bootstrap
+intervals, resampling each controller separately (2000 resamples, seed 1, for the main table;
+500 resamples, seed 21, for the 55 measures); Holm over six tests (reward of all searches,
+mean tracking RMSE, total accumulated torque, CoT, positive and negative work); Benjamini–Hochberg
+over the 55 measures together and separately within each figure; Fisher's exact test for the
+share of settled gaits (p = 4.0e−10) and a binomial GLM `settled ~ isPFL + speed_c` (speed minus
+the pooled median) for the speed-adjusted odds ratio (6.74).
 
 ## 8. Structure of `results.mat`
 
